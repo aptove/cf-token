@@ -27,7 +27,6 @@ head_sampling_rate = 1
 [vars]
 TOKEN_ISSUER    = "https://token.aptove.com"
 TOKEN_AUDIENCE  = "https://push.aptove.com"
-ADMIN_CLIENT_ID = "CHANGE_ME_BEFORE_DEPLOY"  # REQUIRED: set a unique non-guessable value per deployment
 ENFORCE_BINDING = "true"                      # Require binding_secret after first use (set "false" for self-hosted)
 
 # Token bucket rate limit configuration (override per deployment)
@@ -57,6 +56,7 @@ namespace_id = "2003"
   limit = 1
   period = 60
 
-# Secrets (wrangler secret put):
+# Secrets (wrangler secret put) — these persist across deploys:
 # RS_PRIVATE_KEY       — PEM of RSA-2048 private key (from scripts/generate-keys.mjs)
-# ADMIN_CLIENT_SECRET  — secret for the admin client identified by ADMIN_CLIENT_ID
+# ADMIN_CLIENT_ID      — unique non-guessable identifier for the admin client
+# ADMIN_CLIENT_SECRET  — secret for the admin client
